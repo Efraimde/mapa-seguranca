@@ -1,0 +1,130 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body, html {
+  height: 100%;
+}
+
+header {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+#main {
+  display: flex;
+  flex-direction: row;
+  height: calc(100% - 72px);
+}
+
+/* Mapa */
+#map {
+  flex: 2;
+  height: 100%;
+}
+
+/* Painel lateral */
+#painel {
+  flex: 1;
+  background: #f5f5f5;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+form input, form select, form button {
+  display: block;
+  margin: 8px 0;
+  width: 100%;
+  padding: 8px;
+  font-size: 1rem;
+}
+
+form button {
+  background: #27ae60;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #2ecc71;
+}
+
+/* Filtros */
+#filtros {
+  margin: 10px 0;
+}
+#filtros button {
+  margin: 0.3rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+#filtros button:hover {
+  background: #2980b9;
+}
+
+/* Ações */
+#acoes {
+  margin: 10px 0;
+}
+#acoes button {
+  margin: 0.3rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: #e67e22;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+#acoes button:hover {
+  background: #d35400;
+}
+
+/* Tabela */
+#tabela-alertas {
+  margin-top: 15px;
+  overflow-x: auto;
+}
+#tabela-alertas table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#tabela-alertas th, #tabela-alertas td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #bdc3c7;
+  text-align: left;
+}
+#tabela-alertas tr:hover {
+  background: #dfe6e9;
+}
+
+/* Popups Leaflet */
+.leaflet-popup-content {
+  font-size: 0.9rem;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  #main {
+    flex-direction: column;
+  }
+  #map {
+    height: 50vh;
+  }
+  #painel {
+    height: auto;
+  }
+}

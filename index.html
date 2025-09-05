@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa de Segurança</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Estilo principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Mapa de Segurança</h1>
+  </header>
+
+  <div id="main">
+    <!-- Mapa -->
+    <div id="map"></div>
+
+    <!-- Painel lateral -->
+    <div id="painel">
+      <h2>Registrar Alerta</h2>
+      <form id="alertaForm">
+        <label for="tipo">Tipo de alerta:</label>
+        <select id="tipo" required>
+          <option value="">Selecione...</option>
+          <option value="Assalto">Assalto</option>
+          <option value="Acidente">Acidente</option>
+          <option value="Violência">Violência</option>
+          <option value="Outro">Outro</option>
+        </select>
+
+        <label for="descricao">Descrição:</label>
+        <input type="text" id="descricao" placeholder="Ex: Roubo próximo à praça" required />
+
+        <label for="latitude">Latitude:</label>
+        <input type="text" id="latitude" readonly required />
+
+        <label for="longitude">Longitude:</label>
+        <input type="text" id="longitude" readonly required />
+
+        <label for="estado">Estado:</label>
+        <input type="text" id="estado" readonly />
+
+        <label for="cidade">Cidade:</label>
+        <input type="text" id="cidade" readonly />
+
+        <label for="municipio">Município:</label>
+        <input type="text" id="municipio" readonly />
+
+        <label for="rua">Rua:</label>
+        <input type="text" id="rua" readonly />
+
+        <button type="submit">Registrar Alerta</button>
+      </form>
+
+      <h2>Filtrar Alertas</h2>
+      <div id="filtros">
+        <button data-tipo="Todos">Todos</button>
+        <button data-tipo="Assalto">Assaltos</button>
+        <button data-tipo="Acidente">Acidentes</button>
+        <button data-tipo="Violência">Violência</button>
+        <button data-tipo="Outro">Outros</button>
+      </div>
+
+      <h2>Ações Rápidas</h2>
+      <div id="acoes">
+        <button id="centralizar">Centralizar no Usuário</button>
+        <button id="limpar">Limpar Alertas do Painel</button>
+      </div>
+
+      <h2>Alertas Registrados</h2>
+      <div id="tabela-alertas">
+        <table id="alertaTable">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Descrição</th>
+              <th>Estado</th>
+              <th>Cidade</th>
+              <th>Município</th>
+              <th>Rua</th>
+              <th>Latitude</th>
+              <th>Longitude</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
